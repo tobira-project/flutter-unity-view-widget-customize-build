@@ -413,6 +413,13 @@ body { padding: 0; margin: 0; overflow: hidden; }
             // disable the Unity ndk path as it will conflict with Flutter.
             buildText = buildText.Replace("ndkPath \"", "// ndkPath \"");
 
+            // gradle.properties carries unity.androidNdkPath / unity.androidSdkPath as
+            // absolute paths into the Unity install of the machine that ran the export.
+            // Point the IL2CPP step at the Android Gradle plugin's own NDK / SDK so the
+            // exported unityLibrary also builds on machines without that Unity install.
+            buildText = buildText.Replace("getProperty(\"unity.androidNdkPath\")", "android.ndkDirectory");
+            buildText = buildText.Replace("getProperty(\"unity.androidSdkPath\")", "android.sdkDirectory");
+
             // Untiy 6000, handle ../shared/
             buildText = Regex.Replace(buildText, @"\.\./shared/", "./shared/");
             
