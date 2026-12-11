@@ -36,6 +36,9 @@ exist only in the Flutter Web template, so calling them there throws a
 1. `Runtime/FlutterUnityIntegration.asmdef`: `"excludePlatforms": ["WebGL"]`.
    With the assembly compiled out there are no `NativeAPI` externs, so the
    jslib functions are never imported.
+   `Demo/Scripts/FlutterUnityIntegration.Demo.asmdef` carries the same
+   exclusion: it references the runtime assembly, so without it a WebGL
+   build fails to compile the demo scripts.
 2. `FlutterUnity.jslib.meta`: WebGL disabled in the plugin importer. If
    only patch 1 is lost, the build fails at link time instead of crashing
    at runtime.

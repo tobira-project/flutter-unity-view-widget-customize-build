@@ -5,7 +5,9 @@
         "GUID:00e657eaa7e0d4dafb02f1480f451911"
     ],
     "includePlatforms": [],
-    "excludePlatforms": [],
+    "excludePlatforms": [
+        "WebGL"
+    ],
     "allowUnsafeCode": false,
     "overrideReferences": false,
     "precompiledReferences": [],
